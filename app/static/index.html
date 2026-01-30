@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Post Generator</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>LinkedIn Post Generator</h1>
+            <p class="subtitle">Create engaging LinkedIn posts from URLs and files using AI</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <!-- URL Input -->
+                <div class="card">
+                    <h2>URLs</h2>
+                    <p class="hint">Enter URLs to extract content from (one per line)</p>
+                    <textarea
+                        id="url-input"
+                        placeholder="https://example.com/article&#10;https://another-site.com/post"
+                        rows="4"
+                    ></textarea>
+                </div>
+
+                <!-- File Browser -->
+                <div class="card">
+                    <h2>Local Files</h2>
+                    <p class="hint">Select files from your content folder</p>
+                    <div class="file-browser">
+                        <div class="file-header">
+                            <span id="folder-path">Loading...</span>
+                            <button id="refresh-files" class="btn-small">Refresh</button>
+                        </div>
+                        <div id="file-list" class="file-list">
+                            <p class="loading">Loading files...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tone Selection -->
+                <div class="card">
+                    <h2>Tone</h2>
+                    <p class="hint">Choose the tone for your post</p>
+                    <select id="tone-select">
+                        <option value="professional">Professional</option>
+                        <option value="casual">Casual/Conversational</option>
+                        <option value="thought_leadership">Thought Leadership</option>
+                        <option value="storytelling">Storytelling</option>
+                        <option value="educational">Educational</option>
+                        <option value="inspirational">Inspirational</option>
+                        <option value="humorous">Humorous</option>
+                        <option value="custom">Custom...</option>
+                    </select>
+                    <textarea
+                        id="custom-tone"
+                        class="hidden"
+                        placeholder="Describe your desired tone..."
+                        rows="2"
+                    ></textarea>
+                </div>
+
+                <!-- Generate Button -->
+                <button id="generate-btn" class="btn-primary">
+                    <span class="btn-text">Generate Post</span>
+                    <span class="spinner hidden"></span>
+                </button>
+            </div>
+
+            <!-- Output Section -->
+            <div class="output-section">
+                <div class="card">
+                    <div class="output-header">
+                        <h2>Generated Post</h2>
+                        <div class="output-actions">
+                            <span id="char-count" class="char-count">0 / 3000</span>
+                            <button id="copy-btn" class="btn-small" disabled>Copy</button>
+                        </div>
+                    </div>
+                    <div id="output" class="output-area">
+                        <p class="placeholder">Your generated LinkedIn post will appear here...</p>
+                    </div>
+
+                    <!-- Feedback/Refine Section -->
+                    <div id="refine-section" class="refine-section hidden">
+                        <h3>Refine Your Post</h3>
+                        <p class="hint">Provide feedback to adjust the post</p>
+                        <textarea
+                            id="feedback-input"
+                            placeholder="e.g., Make it shorter, add more emojis, focus on the key takeaway, make it more casual..."
+                            rows="2"
+                        ></textarea>
+                        <button id="refine-btn" class="btn-secondary">
+                            <span class="btn-text">Refine Post</span>
+                            <span class="spinner hidden"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by Claude AI</p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
